@@ -9,7 +9,7 @@ e uma marcada data-correta="true"); consistência básica do sumário; links web
 rel=noopener; blocos de código (figure.bloco-codigo, pre.codigo e pre.saida com role=region, pre.codigo com
 tabindex, rótulo, data-executavel e legenda coerente); diagramas técnicos SVG inline acessíveis
 (figure.diagrama, role=img, viewBox, title/desc, aria-labelledby/describedby, sem scripts ou URLs externas);
-molduras/imagens válidas (figure.imagem) e rolagem horizontal só dentro do bloco.
+ausência de imagens raster e rolagem horizontal só dentro do bloco.
 
 Não verifica (exige navegador): reflow em 320 px CSS sem rolagem horizontal, conforto nos
 aparelhos reais e aparência. Esses itens ficam como pendentes no registro de validação.
@@ -270,15 +270,9 @@ def checar(guia_path):
             erros_svg.append("CSS sem max-width: 100% em figure.diagrama svg")
         reg("diagramas SVG acessíveis e sem dependências externas", not erros_svg, "; ".join(erros_svg[:4]))
 
-    # Molduras/imagens de abertura (figure.imagem com data-imagem): moldura acessível ou <img> com alt.
-    figs_img = re.findall(r'<figure\b[^>]*class="[^"]*\bimagem\b[^"]*"[^>]*>(.*?)</figure>', bruto, re.S)
-    erros_img = []
-    for idx, fig in enumerate(figs_img, 1):
-        tem_moldura = re.search(r'<div\b[^>]*class="[^"]*\bmoldura\b[^"]*"[^>]*role="img"[^>]*aria-label="([^"]+)"', fig)
-        tem_img = re.search(r'<img\b[^>]*alt="([^"]+)"', fig)
-        if not ((tem_moldura and tem_moldura.group(1).strip()) or (tem_img and tem_img.group(1).strip())):
-            erros_img.append(f"imagem #{idx}: sem moldura role=img/aria-label ou <img> com alt")
-    reg("molduras ou imagens com texto alternativo válido", not erros_img, f"{len(figs_img)} figuras" if not erros_img else "; ".join(erros_img[:4]))
+    # Imagens raster removidas em 30/11/2026: o guia não deve conter <img>, figure.imagem nem data:image.
+    resto_img = re.findall(r'<img\b|data-imagem=|class="imagem"|data:image/', bruto)
+    reg("sem imagens raster nem molduras de abertura (decisão de 30/11/2026)", not resto_img, f"{len(resto_img)} ocorrência(s)" if resto_img else "0")
 
     esperado = list(range(1, len(c.numeros) + 1))
     reg("páginas numeradas em sequência a partir de 1", c.numeros == esperado, f"{c.numeros}")

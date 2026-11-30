@@ -261,7 +261,7 @@ def cmd_fechar(guia, com_pdf):
     hoje = datetime.date.today().strftime("%d/%m/%Y")
     print("\nESQUELETO DE CHANGELOG (fatos; complete o porquê e a assinatura)")
     print(f"- {hoje}: {c['partes']} partes; {c['questoes']} questões; {c['tabelas']} tabelas ({c['tabelas_rolagem']} com .rolagem); "
-          f"{c['glossario_termos']} termos no glossário; {c['diagramas_svg']} diagramas SVG; {c['molduras_imagem']} molduras data-imagem=; "
+          f"{c['glossario_termos']} termos no glossário; {c['diagramas_svg']} diagramas SVG;"
           f"HTML sha {sha16(guia)}; verificação: {'0 falhas' if not falhas else str(falhas) + ' falha(s)'}.")
     return 1 if falhas else 0
 
