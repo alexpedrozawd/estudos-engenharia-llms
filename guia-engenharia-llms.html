@@ -7359,7 +7359,7 @@ bootstrap_95: -0.125 a 0.375</code></pre>
         <strong>Em 3 linhas</strong>
         <ul>
           <li>Em sistemas com LLM, quase todo artefato importante é um conjunto de dados: casos de teste, acervo de busca, exemplos e registros.</li>
-          <li>A visão centrada em dados mantém o modelo fixo e melhora o conjunto, e costuma render mais por real investido.</li>
+          <li>A visão centrada em dados mantém o modelo fixo e melhora o conjunto, para obter bons resultados com menos recursos.</li>
           <li>Cada conjunto precisa de dono, origem, versão e critério de qualidade, como qualquer peça de software.</li>
         </ul>
       </div>
@@ -7478,7 +7478,7 @@ bootstrap_95: -0.125 a 0.375</code></pre>
 
       <h3>Texto versus binário e o risco do Pickle</h3>
       <p>Huyen compara formatos de texto (JSON, CSV) com formatos binários (como Parquet, Avro e Protobuf, estes dois últimos voltados a registros estruturados com esquema) em <em>Designing Machine Learning Systems</em> (cap. 3). Arquivos de texto permitem abrir e revisar num editor comum, mas exigem converter caracteres em números a cada leitura. Formatos binários guardam tipos e comprimem bem, reduzindo disco e rede.</p>
-      <p>Entre os binários, o <dfn>Pickle</dfn> é específico de Python: ele grava objetos na memória diretamente para disco. Huyen aponta dois problemas: não é portável para outras linguagens nem entre versões distantes, e desserializar um arquivo desconhecido pode executar código arbitrário. Para trocar conjuntos entre times ou receber entradas externas, prefira JSONL ou Parquet.</p>
+      <p>Entre os binários, o <dfn>Pickle</dfn> é específico de Python: ele grava objetos na memória diretamente para disco. Huyen o lista entre os formatos binários presos a Python (usado, por exemplo, na serialização do PyTorch), o que o torna pouco portável. Além disso, a documentação do Python avisa que o módulo <code>pickle</code> não é seguro: desserializar um arquivo desconhecido pode executar código arbitrário. Para trocar conjuntos entre times ou receber entradas externas, prefira JSONL ou Parquet.</p>
 
       <h3>Disposição em memória e leitura</h3>
       <p>A escolha entre formato por linha e formato colunar segue o padrão de acesso. Em um vetor numérico por linha (como matrizes padrão na memória), ler uma amostra inteira é rápido porque seus campos estão lado a lado. Em uma tabela colunar, ler uma coluna inteira atravessa blocos contíguos e pula o resto. Huyen registra medições no livro em que ler uma coluna em tabela colunar leva uma fração do tempo de varrer linha a linha, e o oposto ocorre na matriz por linhas.</p>
@@ -7497,7 +7497,7 @@ bootstrap_95: -0.125 a 0.375</code></pre>
       <p>Prefira formatos abertos e seguros: JSONL para casos e leitura linha a linha, Parquet para consultas por coluna, e evite Pickle em fronteiras externas. Na unidade 6.2, vemos modelos de dados, armazenamento e fluxo entre processos.</p>
       <h3>Notas de fonte</h3>
       <div class="fontes">
-        <p><strong>Texto vs. binário, Pickle (portabilidade e segurança) e comparação de acesso por linha e por coluna:</strong> Huyen, <em>Designing Machine Learning Systems</em> (2022), cap. 3, p. 52–59 (<span class="qual">registrado no livro</span>). O exemplo da Aurora é <span class="qual">proposta didática</span>.</p>
+        <p><strong>Texto vs. binário, Pickle (formato próprio de Python) e comparação de acesso por linha e por coluna:</strong> Huyen, <em>Designing Machine Learning Systems</em> (2022), cap. 3, p. 52–59 (<span class="qual">registrado no livro</span>). O aviso de segurança sobre desserializar dados não confiáveis vem da documentação do módulo <code>pickle</code> do Python, consultada em 30/11/2026. O exemplo da Aurora é <span class="qual">proposta didática</span>.</p>
       </div>
       <h3>Fontes da unidade</h3>
       <div class="fontes">
@@ -7532,7 +7532,7 @@ bootstrap_95: -0.125 a 0.375</code></pre>
       <p>O <strong>armazém de dados</strong> (<em>data warehouse</em>) guarda dados estruturados e limpos para análise. O <strong>lago de dados</strong> (<em>data lake</em>) guarda dados brutos de qualquer tipo com custo baixo e deixa a transformação para a leitura. O <dfn>lakehouse</dfn> combina o armazenamento barato do lago com transações, versões e consulta tabular do armazém.</p>
 
       <h3>Transação e análise</h3>
-      <p>Sistemas <dfn>OLTP</dfn> (processamento transacional) gravam e leem registros um a um, com baixa latência e garantias de atomicidade, consistência, isolamento e durabilidade (ACID — ou consistência eventual, BASE, em escala distribuída). Sistemas <dfn>OLAP</dfn> (processamento analítico) agregam milhões de linhas. Huyen observa que motores analíticos modernos (como BigQuery, Snowflake e DuckDB) separam armazenamento e computação, e a fronteira entre os dois tipos fica menos rígida (<em>Designing Machine Learning Systems</em>, cap. 3).</p>
+      <p>Sistemas <dfn>OLTP</dfn> (processamento transacional) gravam e leem registros um a um, com baixa latência e garantias de atomicidade, consistência, isolamento e durabilidade (ACID — ou consistência eventual, BASE, em escala distribuída). Sistemas <dfn>OLAP</dfn> (processamento analítico) agregam milhões de linhas. Huyen observa que a fronteira entre os dois tipos fica menos rígida: motores como BigQuery e Snowflake separam armazenamento e computação, e há bancos analíticos (como o DuckDB) que atendem também consultas transacionais (<em>Designing Machine Learning Systems</em>, cap. 3).</p>
 
       <div class="rolagem" role="region" aria-label="Tabela: onde guardar cada dado da Aurora" tabindex="0">
       <table class="tabela">
@@ -7703,7 +7703,7 @@ bootstrap_95: -0.125 a 0.375</code></pre>
       </ul>
 
       <h3>Unificando lote e fluxo</h3>
-      <p>Quando o sistema prepara dados históricos em lote para avaliar ou ajustar e calcula os mesmos sinais em fluxo contínuo durante o atendimento, códigos diferentes costumam divergir (<em>train-serving skew</em>, unidade 2.6). Huyen cita o princípio adotado por ferramentas como Apache Flink e Apache Beam: um conjunto em lote é um fluxo finito com começo e fim. Usar a mesma transformação nos dois modos reduz defeitos silenciosos.</p>
+      <p>Quando o sistema prepara dados históricos em lote para avaliar ou ajustar e calcula os mesmos sinais em fluxo contínuo durante o atendimento, códigos diferentes costumam divergir (<em>train-serving skew</em>, unidade 2.6). Huyen cita o argumento dos mantenedores do Apache Flink de que o processamento em lote é um caso particular do processamento em fluxo: um conjunto em lote é um fluxo finito com começo e fim. Usar a mesma transformação nos dois modos reduz defeitos silenciosos.</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p6-2c">
@@ -8633,7 +8633,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
 
       <h3>O ponto de partida antes do RAG</h3>
       <p>No guia da Anthropic (<em>Contextual Retrieval</em>, 19/09/2024), a primeira recomendação é de proporcionalidade: se sua base de conhecimento for menor que cerca de 200 mil tokens (aproximadamente 500 páginas), muitas vezes basta incluir o material no prompt — especialmente usando cache de prefixo — sem precisar montar infraestrutura de RAG. Vale a ressalva do capítulo 9 (9.2b e 9.2c): acima do orçamento operacional (como 64 mil tokens), mesmo cabendo na janela física, a precisão cai gradualmente por <em>context rot</em> e qualquer perda de cache cobra latência e custo cheios.</p>
-      <p>Quando o acervo cresce, Huyen (<em>AI Engineering</em>, cap. 6) explica por que o RAG continua essencial mesmo diante de janelas de até dois milhões de tokens: repositórios privados crescem sem parar, a atenção do modelo degrada em contextos longos (<em>Lost in the Middle</em>), e tanto o custo financeiro quanto o tempo até o primeiro token sobem junto com o tamanho da entrada.</p>
+      <p>Quando o acervo cresce, Huyen (<em>AI Engineering</em>, cap. 6) explica por que o RAG continua essencial mesmo com janelas de contexto cada vez maiores: os dados disponíveis só crescem e nenhuma janela acompanha toda aplicação, um modelo que aceita contexto longo não o usa necessariamente bem (quanto maior o contexto, mais provável que foque na parte errada), e cada token extra de entrada acrescenta custo e latência.</p>
 
       <h3>Busca lexical exata com BM25</h3>
       <p>Quando o acervo cresce muito além da janela, entra a recuperação. Mas busca por significado (vetores) pode falhar diante de códigos exatos: o guia cita o caso da consulta <code>Error code TS-999</code>, em que embeddings acham textos gerais sobre códigos de erro, mas erram a sequência exata <code>TS-999</code>.</p>
@@ -8778,7 +8778,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
 
       <h3>Por que fatiar e por que sobrepor</h3>
       <p>Na preparação de uma base RAG, documentos inteiros são quebrados em <dfn>fragmentos</dfn> (<em>chunks</em>) de texto, em geral de poucas centenas de tokens, conforme descreve a Anthropic em <em>Contextual Retrieval</em>. Fragmentos grandes demais misturam assuntos e diluem a busca; pequenos demais quebram ideias no meio.</p>
-      <p>Para reduzir cortes bruscos na fronteira entre um bloco e o seguinte, usa-se <dfn>sobreposição</dfn> (<em>chunk overlap</em>): o fim de um fragmento se repete no início do próximo. Na API de Recuperação da OpenAI (<em>Retrieval</em>), por exemplo, o padrão estático usa <code>max_chunk_size_tokens</code> de <code>800</code> com <code>chunk_overlap_tokens</code> de <code>400</code> — aceitando tamanhos entre <code>100</code> e <code>4096</code> tokens e impondo teto máximo de sobreposição de até metade do tamanho máximo (lembrando que sobreposição alta multiplica o índice).</p>
+      <p>Para reduzir cortes bruscos na fronteira entre um bloco e o seguinte, usa-se <dfn>sobreposição</dfn> (<em>chunk overlap</em>): o fim de um fragmento se repete no início do próximo. Nos <em>vector stores</em> da OpenAI (especificação OpenAPI da API, consultada em 30/11/2026), por exemplo, o padrão estático usa <code>max_chunk_size_tokens</code> de <code>800</code> com <code>chunk_overlap_tokens</code> de <code>400</code> — aceitando tamanhos entre <code>100</code> e <code>4096</code> tokens e impondo teto máximo de sobreposição de até metade do tamanho máximo (lembrando que sobreposição alta multiplica o índice).</p>
 
       <h3>Escolher o corte pela estrutura do documento</h3>
       <p>Huyen (<em>AI Engineering</em>, cap. 6) agrupa o corte em três estratégias: tamanho fixo (caracteres ou tokens), divisão recursiva por separadores semânticos (parágrafos, quebras de linha, sentenças) e corte estrutural. Quando o texto tem seções, títulos e tabelas claras, respeitar fronteiras naturais antes de aplicar tamanho fixo reduz cortes no meio de uma regra.</p>
@@ -8959,7 +8959,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
 
       <h3>De palavras isoladas ao sentido em números</h3>
       <p>Na documentação da OpenAI (<em>Embeddings</em> e <em>Retrieval</em>), um <em>embedding</em> é um vetor (lista de números decimais) em que distâncias pequenas indicam alta relação e distâncias grandes indicam baixa relação. Assim, a busca semântica encontra “O primeiro pouso lunar ocorreu em julho de 1969” para a pergunta “Quando fomos à Lua?”, mesmo sem nenhuma palavra repetida.</p>
-      <p>O guia do Google Cloud (<em>Get text embeddings</em>) contrasta <dfn>vetores esparsos</dfn> (que mapeiam palavras diretamente para dimensões) com <dfn>vetores densos</dfn> aprendidos por redes profundas (<em>bi-encoders</em>), feitos para capturar o significado do texto inclusive entre idiomas distintos. Como ponte entre os dois mundos, Huyen (<em>AI Engineering</em>, cap. 6) cita também embeddings esparsos aprendidos como o SPLADE, que expandem termos relacionados sobre um índice invertido.</p>
+      <p>O guia do Google Cloud (<em>Get text embeddings</em>) contrasta <dfn>vetores esparsos</dfn> (que mapeiam palavras diretamente para dimensões) com <dfn>vetores densos</dfn> aprendidos por redes profundas, feitos para representar o significado do texto e achar trechos alinhados ao sentido da consulta mesmo quando não repetem as mesmas palavras. Como ponte entre os dois mundos, Huyen (<em>AI Engineering</em>, cap. 6) cita também embeddings esparsos aprendidos como o SPLADE, que expandem termos relacionados sobre um índice invertido.</p>
 
       <h3>Como se mede a proximidade</h3>
       <p>Desde o trabalho seminal <em>Sentence-BERT</em> (Reimers e Gurevych, <code>arXiv:1908.10084</code>), compara-se a proximidade usando <dfn>similaridade de cosseno</dfn>. Quando os vetores são normalizados (comprimento igual a 1), o Google Cloud registra que similaridade de cosseno, produto escalar e distância euclidiana geram exatamente o mesmo ranqueamento.</p>
@@ -9057,7 +9057,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
       <p>Comparar uma pergunta contra milhões de vetores um por um demora demais. Por isso, bancos vetoriais usam busca aproximada de vizinhos mais próximos (ANN — <em>Approximate Nearest Neighbors</em>, abrangendo famílias como LSH, IVF, quantização de produto e grafos), com destaque para o algoritmo <dfn>HNSW</dfn> (<em>Hierarchical Navigable Small World</em>, Malkov e Yashunin). Ele constrói um grafo em várias camadas: as camadas de cima dão saltos longos e a base refina a vizinhança, alcançando escala logarítmica com alta taxa de recuperação em troca de maior uso de memória RAM.</p>
 
       <h3>Permissões (ACL) e ciclo de atualização</h3>
-      <p>A OWASP 2025 (<code>LLM08</code>) exige particionamento lógico e controle de acesso granular (<dfn>ACL</dfn>, lista de controle de acesso por documento ou grupo) aplicados no próprio banco vetorial antes da geração — incluindo sincronizar permissões e apagar ou substituir vetores e resumos contextuais sempre que um arquivo muda ou é removido do sistema de origem.</p>
+      <p>A OWASP 2025 (<code>LLM08</code>) recomenda controles de acesso granulares, bancos vetoriais cientes de permissão e particionamento lógico e de acesso dos dados entre grupos de usuários (<dfn>ACL</dfn>, lista de controle de acesso por documento ou grupo). Manter o índice em dia é prática de engenharia que decorre disso: sincronizar permissões e apagar ou substituir vetores e resumos contextuais sempre que um arquivo muda ou é removido do sistema de origem.</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p7-3d">
@@ -9192,7 +9192,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
       <p>No mesmo sentido, o guia <em>File search</em> da OpenAI registra que limitar o número de resultados retornados ao modelo (<code>max_num_results</code>) reduz gasto de tokens e latência, mas pode reduzir a qualidade da resposta se deixar evidências relevantes de fora.</p>
 
       <h3>Quantos trechos passar ao gerador?</h3>
-      <p>Nos testes da Anthropic, em vários tipos de conjuntos de dados, passar os 20 melhores trechos foi mais eficaz do que passar apenas 5 ou 10. Ainda assim, em catálogos enxutos e perguntas simples, 5 trechos bem ranqueados podem bastar — o critério decisivo é medir em casos reservados (capítulo 5). Além da semelhança bruta, Huyen (<em>AI Engineering</em>, cap. 6) lembra que a reordenação em produção costuma combinar peso por recência temporal (<em>time-recency</em>), autoridade da fonte e ordenação estratégica dos melhores trechos nas pontas da janela para evitar o efeito <em>Lost in the Middle</em>.</p>
+      <p>Nos testes da Anthropic, em vários tipos de conjuntos de dados, passar os 20 melhores trechos foi mais eficaz do que passar apenas 5 ou 10. Ainda assim, em catálogos enxutos e perguntas simples, 5 trechos bem ranqueados podem bastar — o critério decisivo é medir em casos reservados (capítulo 5). Além da semelhança bruta, Huyen (<em>AI Engineering</em>, cap. 6) lembra que a reordenação em produção pode dar mais peso aos dados recentes (útil em aplicações sensíveis ao tempo) e que a ordem dos trechos no contexto ainda importa, pois o modelo tende a aproveitar melhor o início e o fim do contexto (efeito <em>Lost in the Middle</em>, capítulo 13).</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p7-4b">
@@ -9352,7 +9352,7 @@ POL-09 0.01587</code></pre>
       <p>Em 7.4c vimos que analisadores cientes de layout superam o OCR simples ao preservar tabelas. Quando documentos misturam diagramas, formulários escaneados ou tabelas irregulares, dois caminhos de mercado se destacam. O primeiro envia a página diretamente a um VLM (na documentação da Anthropic sobre PDFs, cada página vira imagem combinada ao texto extraído, permitindo analisar gráficos e figuras). O segundo aplica <dfn>recuperação visual de documentos</dfn> com modelos como o <dfn>ColPali</dfn>, que gera embeddings multi-vetor diretamente sobre retalhos (<em>patches</em>) da imagem da página para ranqueamento por interação tardia, dispensando extração complexa de texto.</p>
 
       <h3>Orçamento visual e ponte multimodal</h3>
-      <p>Imagens e PDFs visuais têm custo próprio de contexto. Na documentação da Anthropic, cada imagem consome blocos de <code>28×28</code> pixels (tokens visuais) e páginas de PDF usam tipicamente de <code>1.500</code> a <code>3.000</code> tokens conforme a densidade. Na OpenAI, o parâmetro <code>detail</code> (<code>low</code>, <code>high</code> ou <code>auto</code>) controla o redimensionamento e o orçamento de blocos. Reduzir resolução onde basta leitura macro preserva janela e orçamento, assim como separar voz em tempo real (2.3d) e ações em tela (10.6d) do fluxo de recuperação textual.</p>
+      <p>Imagens e PDFs visuais têm custo próprio de contexto. Na documentação da Anthropic, cada imagem consome blocos de <code>28×28</code> pixels (tokens visuais) e páginas de PDF usam tipicamente de <code>1.500</code> a <code>3.000</code> tokens conforme a densidade. Na OpenAI, o parâmetro <code>detail</code> (<code>low</code>, <code>high</code>, <code>original</code> ou <code>auto</code>, conforme o modelo; o padrão é <code>auto</code>) controla o redimensionamento e o orçamento de blocos. Reduzir resolução onde basta leitura macro preserva janela e orçamento, assim como separar voz em tempo real (2.3d) e ações em tela (10.6d) do fluxo de recuperação textual.</p>
       <div class="rolagem" role="region" aria-label="Tabela: escolha entre parser de layout, VLM direto e recuperação visual" tabindex="0">
       <table class="tabela">
         <caption>Estratégias para ingestão de PDFs complexos em produção</caption>
@@ -10031,7 +10031,7 @@ POL-09 0.01587</code></pre>
 
       <h3>1. Índice de entidades e resumos de comunidades</h3>
       <p>No método de Edge et al. (base do Microsoft GraphRAG), o LLM indexa em duas etapas: extrai um grafo de entidades e pré-gera resumos de grupos ligados chamados <dfn>comunidades</dfn>.</p>
-      <p>Na consulta, o Microsoft GraphRAG oferece três modos: <dfn>busca global</dfn> (<em>Global Search</em>, que gera respostas parciais por comunidade e sintetiza a resposta final), <dfn>busca local</dfn> (<em>Local Search</em>, que parte de entidades e alcança vizinhos) e busca básica (<em>Basic Search</em>, busca vetorial padrão dos <em>k</em> trechos mais próximos, quando basta).</p>
+      <p>Na consulta, o Microsoft GraphRAG oferece quatro modos principais: <dfn>busca global</dfn> (<em>Global Search</em>, que gera respostas parciais por comunidade e sintetiza a resposta final), <dfn>busca local</dfn> (<em>Local Search</em>, que parte de entidades e alcança vizinhos), busca <em>DRIFT</em> (parte de entidades como a local, mas acrescenta o contexto das comunidades) e busca básica (<em>Basic Search</em>, busca vetorial padrão dos <em>k</em> trechos mais próximos, quando basta).</p>
 
       <h3>2. Grafos de propriedades e busca híbrida com travessia</h3>
       <p>Outra família usa <dfn>grafos de propriedades</dfn>: nós rotulados com metadados ligados por caminhos estruturados, como o <code>PropertyGraphIndex</code> do LlamaIndex (que extrai entidades e relações de cada trecho de texto).</p>
@@ -11637,13 +11637,13 @@ efeitos gravados: [&#x27;reembolso-42&#x27;]</code></pre>
         <tbody>
           <tr><th scope="row">Anthropic</th><td>Prefixo exato <code>tools → system → messages</code></td><td>5 min (1,25× escrita) ou 1 h (2× escrita); leitura 0,1× (0,05× ou 0,025× em alguns modelos)</td></tr>
           <tr><th scope="row">OpenAI</th><td>Todo o prefixo renderizado idêntico</td><td>Retenção varia por modelo; sessão não garante acerto</td></tr>
-          <tr><th scope="row">Google Cloud</th><td>Conteúdo grande e comum no início em curto prazo</td><td>Implícito: 90% desconto, até 24 h; explícito: padrão 60 min (extensível); isolar por usuário</td></tr>
+          <tr><th scope="row">Google Cloud</th><td>Conteúdo grande e comum no início em curto prazo</td><td>Implícito: desconto conforme o modelo (90% no Gemini 2.5 e 3; 95% no Gemini 4), até 24 h; explícito: padrão 60 min (extensível); isolar por usuário</td></tr>
         </tbody>
       </table>
       </div>
 
       <h3>OpenAI, Google Cloud e isolamento contra vazamento</h3>
-      <p>Na OpenAI, o reuso exige coincidência de todo o prefixo renderizado e manter uma sessão não garante acerto, pois a expiração depende do modelo. No Google Cloud, o cache implícito oferece 90% de desconto e expira em até 24 horas (muitas entradas saem antes), enquanto o explícito parte de um padrão de 60 minutos que pode ser estendido — e o guia alerta para isolar dados e saídas em cache por sessão de usuário, evitando vazamento entre usuários em agentes.</p>
+      <p>Na OpenAI, o reuso exige coincidência de todo o prefixo renderizado e manter uma sessão não garante acerto, pois a expiração depende do modelo. No Google Cloud, o cache implícito dá um desconto que depende do modelo (90% no Gemini 2.5 e 3, 95% no Gemini 4, conforme a página consultada em 30/11/2026) e expira em até 24 horas (muitas entradas saem antes), enquanto o explícito parte de um padrão de 60 minutos que pode ser estendido — e o guia alerta para isolar dados e saídas em cache por sessão de usuário, evitando vazamento entre usuários em agentes.</p>
       <p>Em <em>AI Engineering</em> (cap. 10), Huyen separa esse <strong>cache de prefixo (KV/prompt cache)</strong>, que ocorre dentro do motor de inferência, do <strong>cache de sistema</strong> na aplicação (capítulo 18): cache exato (em memória ou Redis, com políticas LRU/LFU/FIFO) e cache semântico (por embeddings, cuja calibração de limiar costuma ser frágil). Em ambos, o risco crítico é o mesmo: nunca cachear como genérica uma resposta personalizada de um usuário.</p>
 
       <h3>Pergunta</h3>
@@ -12788,7 +12788,7 @@ for p in pedidos:
         <ul>
           <li>Anotações de ferramenta (como “somente leitura”) devem ser tratadas como não confiáveis se vierem de servidor não confiável.</li>
           <li>Prefira servidores oficiais mantidos pelo próprio provedor do serviço em vez de agregadores terceiros desconhecidos.</li>
-          <li>Servidores proxy com registro dinâmico de cliente podem abrir brecha de deputado confuso (recurso já descontinuado na versão 2026-07-28).</li>
+          <li>Servidores proxy com registro dinâmico de cliente podem abrir brecha de deputado confuso (recurso marcado como obsoleto na versão 2026-07-28, mas ainda disponível por compatibilidade).</li>
         </ul>
       </div>
       <div class="analogia"><p><strong>Pense assim.</strong> Uma caixa com o adesivo “inofensivo, apenas leitura” colado por um desconhecido continua exigindo conferência na portaria; só o selo original do fabricante confiável reduz o risco.</p></div>
@@ -12797,7 +12797,7 @@ for p in pedidos:
       <p>A especificação MCP alerta de forma explícita na seção <em>Tool Safety</em>: descrições de comportamento como <dfn>anotações de ferramenta</dfn> (por exemplo, se uma ferramenta diz ser somente leitura ou não destrutiva) devem ser consideradas não confiáveis, a menos que venham de um servidor confiável. Nunca dispense confirmação humana em ações críticas baseando-se apenas numa etiqueta enviada por um servidor de terceiros.</p>
 
       <h3>Servidores oficiais e fim do registro dinâmico em proxies</h3>
-      <p>Como veremos na unidade 12.2, servidores intermediários mal protegidos sofrem o risco de <em>deputado confuso</em>. A seção de segurança do MCP registra que o registro dinâmico de clientes (<em>Dynamic Client Registration</em>) foi descontinuado na versão <code>2026-07-28</code>, na seção que trata do problema do deputado confuso. E o guia da OpenAI reforça: escolha servidores oficiais hospedados pelo próprio dono do serviço (em vez de proxies agregadores sem verificação).</p>
+      <p>Como veremos na unidade 12.2, servidores intermediários mal protegidos sofrem o risco de <em>deputado confuso</em>. A seção de segurança do MCP registra que o registro dinâmico de clientes (<em>Dynamic Client Registration</em>) foi marcado como obsoleto (<em>deprecated</em>) na versão <code>2026-07-28</code>, mas o ataque ainda vale para proxies que o suportam, na seção que trata do problema do deputado confuso. E o guia da OpenAI reforça: escolha servidores oficiais hospedados pelo próprio dono do serviço (em vez de proxies agregadores sem verificação).</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p10-6b">
