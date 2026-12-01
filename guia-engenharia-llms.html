@@ -8591,7 +8591,7 @@ ok         0.0 | Quem aprova bolsas de estudo?</code></pre>
       <p>Trechos de configuração aparecem para leitura arquitetural, e um bloco Python curto e opcional (7.4d) mostra fatiamento e fusão de listas; a prática completa fica em <code>laboratorios/lab_07_rag_hibrido/</code>.</p>
 
       <h3>O que você vai estudar</h3>
-      <p>Seis unidades em 19 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
+      <p>Seis unidades em 20 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
       <ul class="units">
         <li><a href="#unidade-7-1a">7.1 Quando buscar, busca textual e busca por símbolos</a></li>
         <li><a href="#unidade-7-2a">7.2 Estratégias de fragmentação (<em>chunking</em>)</a></li>
@@ -14214,7 +14214,7 @@ acerto composto em 10 passos de 95%: 0.6</code></pre>
       <p>Este capítulo cobre sistemas conectados a APIs externas e servidores locais; traz um trecho ilustrativo em JSON (12.1b), um bloco Python executável opcional que mascara dados pessoais e mede as defesas (12.6d), e a prática completa em <code>laboratorios/lab_12_guardrails/</code>.</p>
 
       <h3>O que você vai estudar</h3>
-      <p>Seis unidades em 17 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
+      <p>Seis unidades em 19 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
       <ul class="units">
         <li><a href="#unidade-12-1a">12.1 Dados e instruções</a></li>
         <li><a href="#unidade-12-2a">12.2 Permissões e agência</a></li>
@@ -14664,7 +14664,7 @@ acerto composto em 10 passos de 95%: 0.6</code></pre>
       <div class="analogia"><p><strong>Pense assim.</strong> Na injeção direta, o cliente no balcão tenta convencer o atendente a quebrar as regras. Na indireta, um cliente honesto pede para ler uma carta lacrada — e dentro dela há uma ordem para copiar os registros do caixa. Não adianta vigiar só a porta se qualquer livro doado pode trazer bilhetes colados por dentro.</p></div>
 
       <h3>Definindo os três termos</h3>
-      <p>Segundo a OWASP 2025 (<code>LLM01</code>), <dfn>injeção de prompt</dfn> (<em>prompt injection</em>) ocorre quando entradas alteram o comportamento ou a saída do LLM de modo não pretendido, mesmo imperceptíveis a olhos humanos. Um <dfn>jailbreak</dfn> é uma injeção direta em que o atacante busca fazer o modelo desconsiderar seus protocolos de segurança. Como detalha Huyen (<em>AI Engineering</em>, cap. 5), ataques diretos vão de ofuscação e encenação (<em>roleplay</em>) até busca adversarial automatizada como o método <strong>PAIR</strong>, em que um LLM atacante refina o pedido em menos de 20 tentativas. Já na injeção indireta (Greshake et al., 2023; NIST AI 600-1, seção 2.9), o atacante planta instruções em fontes externas que o sistema buscará depois.</p>
+      <p>Segundo a OWASP 2025 (<code>LLM01</code>), <dfn>injeção de prompt</dfn> (<em>prompt injection</em>) ocorre quando entradas alteram o comportamento ou a saída do LLM de modo não pretendido, mesmo imperceptíveis a olhos humanos. Um <dfn>jailbreak</dfn> é uma injeção direta em que o atacante busca fazer o modelo desconsiderar seus protocolos de segurança. Como detalha Huyen (<em>AI Engineering</em>, cap. 5), ataques diretos vão de ofuscação e encenação (<em>roleplay</em>) até busca adversarial automatizada como o método <strong>PAIR</strong>, em que um LLM atacante refina o pedido em menos de 20 tentativas. Já na injeção indireta (Greshake et al., 2023, arXiv:2302.12173; NIST AI 600-1, seção 2.9), o atacante planta instruções em fontes externas que o sistema buscará depois.</p>
 
       <div class="rolagem" role="region" aria-label="Tabela: comparação entre injeção direta, jailbreak e injeção indireta" tabindex="0">
       <table class="tabela">
@@ -14679,7 +14679,7 @@ acerto composto em 10 passos de 95%: 0.6</code></pre>
       </div>
 
       <h3>Onde o ataque se esconde</h3>
-      <p>Em ataques ao RAG, um invasor pode esconder instruções em um documento enviado ao acervo — por exemplo, texto branco em fundo branco num currículo para induzir o modelo a recomendar o candidato (<code>LLM01</code> via recuperação <code>LLM08</code>, distinto do <dfn>envenenamento de dados</dfn> — corrupção de exemplos ou pesos no pré-treinamento ou ajuste fino, <code>LLM04</code>). Modelos multimodais sofrem ataques entre modalidades: uma instrução escondida numa imagem acompanha um texto comum e escapa de filtros que só olham texto puro (<code>LLM01</code>). A especificação de segurança do MCP alerta ainda que servidores locais são programas na mesma máquina do cliente: sem isolamento, um pacote malicioso pode executar código arbitrário ou ler chaves de acesso remoto (SSH).</p>
+      <p>Em ataques ao RAG, um invasor pode esconder instruções em um documento enviado ao acervo — por exemplo, texto branco em fundo branco num currículo para induzir o modelo a recomendar o candidato (<code>LLM01</code> via recuperação <code>LLM08</code>; o OWASP rotula esse cenário como <em>Data Poisoning</em> do acervo consultado, que se distingue do <dfn>envenenamento de dados</dfn> do treino do modelo — corrupção de dados de pré-treinamento, de ajuste fino ou de embeddings, <code>LLM04</code>). Modelos multimodais sofrem ataques entre modalidades: uma instrução escondida numa imagem acompanha um texto comum e escapa de filtros que só olham texto puro (<code>LLM01</code>). A especificação de segurança do MCP alerta ainda que servidores locais são programas na mesma máquina do cliente: sem isolamento, um pacote malicioso pode executar código arbitrário ou ler chaves de acesso remoto (SSH).</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p12-4a">
@@ -15066,7 +15066,7 @@ acerto composto em 10 passos de 95%: 0.6</code></pre>
         <tbody>
           <tr><th scope="row">Anthropic</th><td>Nunca sem permissão expressa</td><td>Sem retenção padrão de conversa (salvo modelos cobertos com 30 dias); ZDR exige back-end próprio (rejeita chamadas diretas do navegador — CORS)</td></tr>
           <tr><th scope="row">OpenAI</th><td>Não treina desde 01/03/2023 (salvo opt-in)</td><td>Logs de monitoramento de abuso padrão até 30 dias; ZDR sob aprovação prévia (força <code>store=false</code> em endpoints elegíveis)</td></tr>
-          <tr><th scope="row">Google Cloud</th><td>Não treina nem ajusta sem permissão</td><td>Log de requisição desativado por padrão; na <em>Interactions API</em>, <code>store</code> vem <code>true</code> por padrão — exige <code>store=false</code> para ZDR</td></tr>
+          <tr><th scope="row">Google Cloud</th><td>Não treina nem ajusta sem permissão</td><td>Pode registrar prompts para monitoramento de abuso (termos do Google Cloud); log de requisição desativado por padrão; na <em>Interactions API</em>, <code>store</code> vem <code>true</code> por padrão — exige <code>store=false</code> para ZDR</td></tr>
         </tbody>
       </table>
       </div>
@@ -15419,7 +15419,7 @@ violação: 0.4 recusa indevida: 0.25</code></pre>
       <div class="analogia"><p><strong>Pense assim.</strong> Se uma máquina de limpeza recebe uma lista vazia de itens para descartar e interpreta “lista vazia” como “jogue tudo fora”, ela não foi invadida por ninguém: ela destruiu o galpão por falta de checagem de segurança.</p></div>
 
       <h3>Quando o próprio sistema gera o acidente</h3>
-      <p>Na OWASP <code>LLM06:2025</code>, a agência excessiva permite ações danosas mesmo sem ataque malicioso: basta uma saída inesperada ou ambígua do modelo diante de permissões amplas. Em <em>Designing Machine Learning Systems</em> (cap. 8), Huyen reforça esse quadro com um estudo de 15 anos sobre 96 incidentes de IA no Google: 60 deles vieram de software e infraestrutura — dependências, junções erradas de dados ou implantação de versão antiga —, não do algoritmo em si. Um <dfn>ato autodestrutivo</dfn> é a ação operacional em que o agente ou a automação danifica o próprio ambiente, dados, testes ou capacidade de recuperação.</p>
+      <p>Na OWASP <code>LLM06:2025</code>, a agência excessiva permite ações danosas mesmo sem ataque malicioso: basta uma saída inesperada ou ambígua do modelo diante de permissões amplas. Em <em>Designing Machine Learning Systems</em> (cap. 8), Huyen reforça esse quadro com um estudo de 15 anos sobre 96 falhas de grandes pipelines de aprendizado de máquina no Google: 60 deles vieram de software e infraestrutura — dependências, junções erradas de dados ou implantação de versão antiga —, não do algoritmo em si. Um <dfn>ato autodestrutivo</dfn> é a ação operacional em que o agente ou a automação danifica o próprio ambiente, dados, testes ou capacidade de recuperação.</p>
       <p>Esse risco não é teórico. Em um incidente clássico descrito no <em>Google SRE Book</em> (cap. 13), uma automação recebeu uma resposta vazia ao consultar um grupo de servidores e repassou o filtro vazio ao banco de máquinas, mandando apagar os discos de todas as máquinas envolvidas — porque, sem validação, “zero filtros” significou “todos”.</p>
 
       <h3>Fuga de escopo e regras sem exceção</h3>
@@ -15803,7 +15803,7 @@ violação: 0.4 recusa indevida: 0.25</code></pre>
       <div class="analogia"><p><strong>Pense assim.</strong> Um elevador moderno tem freio de emergência e botão de parada imediata na cabine; mesmo confiando no motor, ninguém constrói um prédio sem saber como desligar o carro se um sensor falhar.</p></div>
 
       <h3>Poder desligar rápido quando foge do esperado</h3>
-      <p>Na função <code>MANAGE</code> do NIST AI RMF 1.0, duas subcategorias tratam diretamente do freio operacional: a <code>MANAGE 2.4</code> exige mecanismos aplicados e responsáveis definidos para substituir, desengajar ou desativar sistemas que mostrem resultados incompatíveis com o uso pretendido; a <code>MANAGE 4.1</code> inclui recurso de contestação, sobreposição humana, descomissionamento e resposta a incidentes. O perfil generativo NIST AI 600-1 (<code>GV-1.7-001</code>) reforça a exigência de protocolos de <dfn>desativação de emergência</dfn> para IA generativa.</p>
+      <p>Na função <code>MANAGE</code> do NIST AI RMF 1.0, duas subcategorias tratam diretamente do freio operacional: a <code>MANAGE 2.4</code> exige mecanismos aplicados e responsáveis definidos para substituir, desengajar ou desativar sistemas que mostrem resultados incompatíveis com o uso pretendido; a <code>MANAGE 4.1</code> inclui recurso de contestação, sobreposição humana, descomissionamento e resposta a incidentes. O perfil generativo NIST AI 600-1 (<code>GV-1.7-001</code>) reforça, para IA generativa, a exigência de protocolos que permitam desativar o sistema quando necessário, o que o guia chama de <dfn>desativação de emergência</dfn>.</p>
 
       <h3>Disjuntor e escalonamento humano</h3>
       <p>Quando o problema é repetição de bloqueios ou falha de serviço externo, o sistema não deve insistir no escuro. No modo automático do Claude Code, por exemplo, após três bloqueios seguidos — ou vinte no total — o sistema pausa e volta a perguntar ao operador. Combinado ao disjuntor (2.6), isso evita que o agente fique batendo na parede.</p>
@@ -15981,7 +15981,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
       <p>No <em>Google SRE Book</em> (cap. 22), mecanismos complexos demais de defesa contra sobrecarga também têm efeito colateral: podem disparar modos degradados sem necessidade ou entrar em ciclos indesejados. Atenção ao limite: cortar excesso nunca autoriza remover controles de segurança necessários.</p>
 
       <h3>Inchaço de ferramentas</h3>
-      <p>O <dfn>inchaço de ferramentas</dfn> acontece quando conectamos dezenas de extensões ou servidores MCP simultaneamente sem filtrar o que cada etapa precisa. Em <em>AI Engineering</em> (cap. 10), Huyen alerta que etapas e ferramentas em excesso multiplicam chamadas ocultas e latência; na mesma direção, a Anthropic (11/09/2025 e 04/11/2025) mostra que carregar centenas de definições na entrada pode exigir processar centenas de milhares de tokens antes de ler o pedido, sugerindo expor apenas o conjunto mínimo ou descobri-las sob demanda.</p>
+      <p>O <dfn>inchaço de ferramentas</dfn> acontece quando conectamos dezenas de extensões ou servidores MCP simultaneamente sem filtrar o que cada etapa precisa. Em <em>AI Engineering</em> (cap. 10), Huyen alerta que etapas e ferramentas em excesso multiplicam chamadas ocultas e latência; na mesma direção, a Anthropic (11/09/2025 e 04/11/2025) mostra que, com milhares de ferramentas conectadas, carregar todas as definições na entrada pode exigir processar centenas de milhares de tokens antes de ler o pedido, sugerindo expor apenas o conjunto mínimo ou descobri-las sob demanda.</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p13-4b">
@@ -16420,7 +16420,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
       <p>Opções de linha de comando e variáveis de ambiente aparecem para leitura; o bloco Python opcional da parte 14.6a calcula memória, latência e goodput, e a prática completa fica em <code>laboratorios/lab_14_inferencia/</code>. Os modelos abertos do capítulo são o Qwen3.8-27B e o Gemma 4, e os runtimes comparados são llama.cpp, Ollama e vLLM.</p>
 
       <h3>O que você vai estudar</h3>
-      <p>Seis unidades em 17 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
+      <p>Seis unidades em 19 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
       <ul class="units">
         <li><a href="#unidade-14-1a">14.1 Pesos e runtime</a></li>
         <li><a href="#unidade-14-2a">14.2 Dimensionamento de memória</a></li>
@@ -16846,7 +16846,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
       <h3>O que a prática exige</h3>
       <p>O Ollama orienta que tarefas que exigem muito contexto, como busca na web, agentes e ferramentas de código, usem pelo menos 64 mil tokens. Já a conta de memória da parte 14.2b mostra o preço: o KV cache cresce em linha reta, então o contexto de 8 mil e o de 256 mil estão separados por um fator de 32 na memória do cache.</p>
       <h3>Contexto grande também pesa na qualidade</h3>
-      <p>Janela maior não garante bom uso dela: a degradação com contexto longo (<em>context rot</em>) e o orçamento de atenção estão em 13.5a e 9.2. Em inferência local, Huyen (<em>AI Engineering</em>, cap. 9) lembra que entradas longas também elevam o tempo até o primeiro token no preenchimento (<em>prefill</em>) e competem com o peso da geração sequencial — onde um token de saída custa na ordem de dezenas a cem tokens de entrada na latência. Por isso, o contexto configurado deve vir da tarefa, não do máximo anunciado (<span class="qual">proposta didática</span>).</p>
+      <p>Janela maior não garante bom uso dela: a degradação com contexto longo (<em>context rot</em>) e o orçamento de atenção estão em 13.5a e 9.2. Em inferência local, Huyen (<em>AI Engineering</em>, cap. 9) lembra que entradas longas também elevam o tempo até o primeiro token no preenchimento (<em>prefill</em>) e competem com o peso da geração sequencial — onde, num experimento da Anyscale citado por Huyen, um token de saída pesa na latência quase o mesmo que 100 tokens de entrada. Por isso, o contexto configurado deve vir da tarefa, não do máximo anunciado (<span class="qual">proposta didática</span>).</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p14-3a">
@@ -16940,7 +16940,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
       </figure>
 
       <h3>O que é GQA</h3>
-      <p>Na taxonomia de otimizações de atenção descrita por Huyen (<em>AI Engineering</em>, cap. 9), há mudanças feitas no próprio treino do modelo para encolher o KV cache antes mesmo de colocá-lo em produção — primeiro a atenção com consulta única (<em>MQA</em>) e, depois, a <dfn>atenção por consulta agrupada</dfn> (<em>GQA</em>), proposta por Ainslie et al. como compromisso que usa um número intermediário de cabeças de chave e valor para cada grupo de consultas, chegando na indústria a encolher o KV cache em mais de 20 vezes. Na ficha do Qwen3.8-27B, a atenção completa tem 24 cabeças de consulta e 4 de chave e valor.</p>
+      <p>Na taxonomia de otimizações de atenção descrita por Huyen (<em>AI Engineering</em>, cap. 9), há mudanças feitas no próprio treino do modelo para encolher o KV cache antes mesmo de colocá-lo em produção — primeiro a atenção com consulta única (<em>MQA</em>) e, depois, a <dfn>atenção por consulta agrupada</dfn> (<em>GQA</em>), proposta por Ainslie et al. como compromisso que usa um número intermediário de cabeças de chave e valor para cada grupo de consultas, e Huyen relata um serviço em produção que, combinando consulta única, atenção local intercalada com global e atenção entre camadas, encolheu o KV cache em mais de 20 vezes. Na ficha do Qwen3.8-27B, a atenção completa tem 24 cabeças de consulta e 4 de chave e valor.</p>
       <h3>O efeito na memória</h3>
       <p>Como o KV cache guarda chaves e valores, e não consultas, o número de cabeças KV entra direto na fórmula de 14.2b. No modelo ilustrativo (40 camadas, dimensão 128, 16 bits), 32 cabeças KV dariam 640 KiB por token; 8 cabeças, 160 KiB; 4 cabeças, 80 KiB (<span class="qual">proposta didática</span>).</p>
       <div class="rolagem" role="region" aria-label="Tabela: KV por token conforme o número de cabeças KV" tabindex="0">
@@ -17043,7 +17043,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
       <div class="analogia"><p><strong>Pense assim.</strong> Em vez de espalhar toda a biblioteca na mesa de leitura (memória lenta), o FlashAttention traz blocos pequenos para a bancada ao lado da mão; a MLA guarda um resumo compacto de cada livro na gaveta em vez da fotocópia inteira; e o YaRN recalibra a régua para medir corredores mais longos.</p></div>
 
       <h3>Cálculo exato em SRAM e compressão latente</h3>
-      <p>Na atenção padrão, materializar a matriz de atenção inteira na memória principal da GPU (HBM) cresce quadraticamente com o tamanho do contexto. O algoritmo <dfn>FlashAttention</dfn> (Tri Dao, 2022–2023) explora a hierarquia assimétrica de memória da GPU executando o cálculo por blocos diretamente na memória rápida (SRAM), com ganho linear de memória e aceleração de 2 a 4 vezes sem qualquer aproximação numérica. Já para reduzir o <em>KV cache</em> armazenado durante a geração, o DeepSeek-V2 introduziu a <dfn>MLA</dfn> (<em>Multi-head Latent Attention</em>), que projeta chaves e valores em um vetor latente compacto de baixa dimensão — reduzindo o cache KV em 93,3% no modelo de referência.</p>
+      <p>Na atenção padrão, materializar a matriz de atenção inteira na memória principal da GPU (HBM) cresce quadraticamente com o tamanho do contexto. O algoritmo <dfn>FlashAttention</dfn> (Tri Dao, 2022–2023) explora a hierarquia assimétrica de memória da GPU executando o cálculo por blocos diretamente na memória rápida (SRAM), com ganho linear de memória e aceleração de 2 a 4 vezes sem qualquer aproximação numérica. Já para reduzir o <em>KV cache</em> armazenado durante a geração, o DeepSeek-V2 introduziu a <dfn>MLA</dfn> (<em>Multi-head Latent Attention</em>), que projeta chaves e valores em um vetor latente compacto de baixa dimensão — reduzindo o cache KV em 93,3% em comparação com o DeepSeek 67B, segundo o artigo (o ganho vem do modelo como um todo, não só da MLA).</p>
 
       <h3>Estendendo janelas com RoPE e YaRN</h3>
       <p>Modelos modernos codificam posição com rotações relativas (<code>RoPE</code>, <em>Rotary Position Embeddings</em>), mas costumam degradar além do comprimento visto no pré-treino. O método <dfn>YaRN</dfn> (<em>Yet another RoPE extensioN</em>) reescala e interpola essas frequências de rotação de forma seletiva por banda, exigindo cerca de 10 vezes menos tokens e 2,5 vezes menos passos de ajuste do que abordagens anteriores para estender janelas de contexto preservando a coerência em sequências longas.</p>
@@ -17053,7 +17053,7 @@ ler_arquivo      plano.md   -&gt; parar: orçamento de tentativas esgotado</code
         <thead><tr><th scope="col">Técnica</th><th scope="col">Alvo principal</th><th scope="col">Efeito documentado</th></tr></thead>
         <tbody>
           <tr><th scope="row"><code>FlashAttention</code></th><td>Tráfego HBM ↔ SRAM no cálculo</td><td>Memória linear (em vez de quadrática) sem aproximação</td></tr>
-          <tr><th scope="row"><code>MLA</code></th><td>Tamanho do <em>KV cache</em> armazenado</td><td>Compressão em vetor latente (93,3% menor no DeepSeek-V2)</td></tr>
+          <tr><th scope="row"><code>MLA</code></th><td>Tamanho do <em>KV cache</em> armazenado</td><td>Compressão em vetor latente (DeepSeek-V2: cache 93,3% menor que o do DeepSeek 67B)</td></tr>
           <tr><th scope="row"><code>YaRN</code> sobre <code>RoPE</code></th><td>Extrapolação de posição</td><td>Estende contexto longo com 10× menos tokens de ajuste</td></tr>
         </tbody>
       </table>
@@ -18202,7 +18202,7 @@ QLoRA 13B, pesos em 4 bits: 6.5 GB de pesos congelados</code></pre>
 
       <h3>Quatro caminhos de compressão</h3>
       <p>Em <em>Designing Machine Learning Systems</em> (cap. 7), Huyen agrupa quatro técnicas para reduzir tamanho e latência sem trocar o hardware: (1) <strong>fatoração de posto baixo</strong>, substituindo matrizes densas grandes por fatores menores (o mesmo princípio geométrico que o LoRA aplica aos adaptadores); (2) <strong>destilação de conhecimento</strong> (unidade 15.5); (3) <dfn>poda</dfn> (<em>pruning</em>), zerando pesos pouco relevantes ou removendo estruturas inteiras; e (4) <strong>quantização</strong>.</p>
-      <p>No estudo de caso da Roblox citado no livro, trocar um modelo BERT por um modelo destilado (<em>DistilBERT</em>) e quantizar para inteiros de 8 bits em CPU reduziu a latência em cerca de sete vezes e multiplicou a vazão por oito para mais de um bilhão de pedidos por dia — embora sem detalhar o impacto em fatias específicas.</p>
+      <p>No estudo de caso da Roblox citado no livro, o BERT foi trocado por um modelo destilado (<em>DistilBERT</em>) e depois quantizado, para atender mais de um bilhão de pedidos por dia em CPU; a etapa de maior ganho foi a conversão de 32 bits para inteiros de 8 bits, que reduziu a latência em sete vezes e multiplicou a vazão por oito — embora o livro note que não há detalhe do impacto na qualidade da saída.</p>
 
       <h3>O alerta na cauda longa</h3>
       <p>Huyen registra um risco grave na poda e na compressão agressiva (<em>Designing Machine Learning Systems</em>, caps. 7 e 11): a acurácia média global pode mudar pouco enquanto o desempenho em <strong>classes raras e grupos minoritários</strong> despenca. Por isso, todo modelo comprimido precisa passar pela avaliação por fatias da unidade 5.6 no conjunto reservado antes de ir ao ar.</p>
@@ -18387,7 +18387,7 @@ delta LoRA 2x2 (r=1, alpha=2): [[0.12, 0.04], [-0.3, -0.1]]</code></pre>
         <label class="alternativa"><input type="radio" name="p15-4b" value="a" data-correta="true" data-explicacao="Correta. Compartilhar uma base congelada e carregar adaptadores leves economiza quase toda a VRAM."><span><strong>A.</strong> Cem adaptadores separados somam bem menos que cem cópias.</span></label>
         <label class="alternativa"><input type="radio" name="p15-4b" value="b" data-correta="false" data-explicacao="Incorreta. Soft prompts mantêm os pesos do modelo base congelados e aprendem vetores na entrada."><span><strong>B.</strong> Soft prompts treinam todas as matrizes densas do modelo base inteiro.</span></label>
         <label class="alternativa"><input type="radio" name="p15-4b" value="c" data-correta="false" data-explicacao="Incorreta. Fundir o adaptador em W antes de servir justamente elimina a latência extra do adaptador."><span><strong>C.</strong> Fundir o adaptador antes de servir dobra a latência por requisição.</span></label>
-        <label class="alternativa"><input type="radio" name="p15-4b" value="d" data-correta="false" data-explicacao="Incorreta. No exemplo citado no livro, ajuste parcial nas últimas camadas ainda retém ~25% no BERT-large."><span><strong>D.</strong> O ajuste parcial altera apenas 0,01% das camadas em modelos BERT.</span></label>
+        <label class="alternativa"><input type="radio" name="p15-4b" value="d" data-correta="false" data-explicacao="Incorreta. No exemplo citado no livro (Houlsby et al.), o ajuste parcial precisa atualizar cerca de 25% dos parâmetros do BERT-large para chegar perto do ajuste completo."><span><strong>D.</strong> O ajuste parcial altera apenas 0,01% das camadas em modelos BERT.</span></label>
         <div class="retorno" role="status" aria-live="polite"></div>
       </fieldset>
       <h3>Ponto de retomada</h3>
@@ -20091,7 +20091,7 @@ custo esperado: sempre fronteira 12 | cascata 3.4</code></pre>
       <p>As práticas aparecem em tabelas, listas e descrições; o bloco Python opcional da parte 17.6e calcula desvio e sorteia o canário, e a prática completa fica em <code>laboratorios/lab_17_llmops/</code>. O capítulo não repete segurança e retenção (Cap. 12), arquitetura e idempotência (Cap. 2), contratos de ferramenta (Cap. 10) nem contexto e memória (Cap. 9); remete a eles quando o assunto encosta.</p>
 
       <h3>O que você vai estudar</h3>
-      <p>Seis unidades em 21 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
+      <p>Seis unidades em 22 partes curtas, com resumo em três linhas, analogia, texto direto, pergunta de verificação e ponto de retomada, fechando com seis questões.</p>
       <ul class="units">
         <li><a href="#unidade-17-1a">17.1 Integrar ao sistema existente</a></li>
         <li><a href="#unidade-17-2a">17.2 Integração por APIs</a></li>
@@ -20299,7 +20299,7 @@ custo esperado: sempre fronteira 12 | cascata 3.4</code></pre>
       </table>
       </div>
       <h3>O cabeçalho como bússola</h3>
-      <p>A resposta traz, nos cabeçalhos, quanto resta de pedidos e de tokens e quando o limite se reinicia (<span class="qual">proposta didática</span> sobre cabeçalhos comuns de API); quando aplicável, traz também um tempo mínimo de espera (<span class="qual">registrado na documentação</span>). Na prática operacional descrita por Huyen (<em>Designing Machine Learning Systems</em>, cap. 8), essas taxas entram nos objetivos de nível de serviço (<em>SLOs</em>) — como latência em percentis e disponibilidade em “quatro noves” (99,99%, cerca de 4 minutos/mês de queda). A resposta a estouro é o código 429, tratado a seguir.</p>
+      <p>A resposta traz, nos cabeçalhos, quanto resta de pedidos e de tokens e quando o limite se reinicia (<span class="qual">proposta didática</span> sobre cabeçalhos comuns de API); quando aplicável, traz também um tempo mínimo de espera (<span class="qual">registrado na documentação</span>). Huyen (<em>Designing Machine Learning Systems</em>, cap. 8) separa as expectativas operacionais do sistema, como latência e vazão, das de desempenho do modelo; na prática, essas taxas entram nos objetivos de nível de serviço (<em>SLOs</em>), como latência em percentis e disponibilidade — por exemplo, “quatro noves” (99,99%, cerca de 4 minutos/mês de queda), número de exemplo do guia, não de Huyen. A resposta a estouro é o código 429, tratado a seguir.</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p17-2a">
@@ -22257,7 +22257,7 @@ no canário: 56 de 1000 | mesmo grupo na repetição: True</code></pre>
         <ul>
           <li>Os modelos de cobrança mudam por fornecedor, mas todos reduzem o preço dos tokens reaproveitados.</li>
           <li>A OpenAI descreve desconto de até 95% nos tokens reaproveitados.</li>
-          <li>O Google tem cache implícito ligado por padrão, com 90% de desconto nos tokens em cache.</li>
+          <li>O Google tem cache implícito ligado por padrão, com 90% de desconto nos tokens em cache (95% no Gemini 4 e posteriores).</li>
         </ul>
       </div>
       <div class="analogia"><p><strong>Pense assim.</strong> Três transportadoras cobram tabelas diferentes, mas todas cobram mais para despachar do que para reutilizar a mesma caixa.</p></div>
@@ -22265,7 +22265,7 @@ no canário: 56 de 1000 | mesmo grupo na repetição: True</code></pre>
       <h3>A OpenAI</h3>
       <p>A documentação da OpenAI resume o benefício: pagar a tarifa reduzida de entrada por tokens reaproveitados, com desconto de até 95% (<span class="qual">registrado na documentação</span>). As regras de marcação e de expiração seguem a documentação do fornecedor (18.4b).</p>
       <h3>O Google</h3>
-      <p>O Google Cloud oferece <dfn>cache implícito</dfn>, automático e ligado por padrão, com 90% de desconto nos tokens em cache em relação aos tokens de entrada padrão (vigente a partir da data indicada na página, consultada em 17/11/2026) (<span class="qual">registrado na documentação</span>). O prefixo em cache expira em até 24 horas, e a maioria das entradas sai antes (<span class="qual">registrado na documentação</span>). O cache explícito tem custo de armazenamento pelo tempo em que o conteúdo fica guardado (<span class="qual">registrado na documentação</span>).</p>
+      <p>O Google Cloud oferece <dfn>cache implícito</dfn>, automático e ligado por padrão, com desconto nos tokens em cache em relação aos tokens de entrada padrão que depende do modelo: 90% no Gemini 2.5 e 3 e 95% no Gemini 4 e posteriores (valores da página na revisão de conteúdo de dezembro de 2026) (<span class="qual">registrado na documentação</span>). O prefixo em cache expira em até 24 horas, e a maioria das entradas sai antes (<span class="qual">registrado na documentação</span>). O cache explícito tem custo de armazenamento pelo tempo em que o conteúdo fica guardado (<span class="qual">registrado na documentação</span>).</p>
       <div class="rolagem" role="region" aria-label="Tabela: cache nos três fornecedores" tabindex="0">
       <table class="tabela">
         <caption>Modelos de cobrança de cache (leitura das documentações, 17/11/2026; valores sujeitos à data de vigência na página)</caption>
@@ -22273,12 +22273,12 @@ no canário: 56 de 1000 | mesmo grupo na repetição: True</code></pre>
         <tbody>
           <tr><th scope="row">Anthropic</th><td>Marcação explícita (até 4 pontos)</td><td>Leitura a 0,1 do preço base na maioria dos modelos (0,05 ou 0,025 em alguns)</td></tr>
           <tr><th scope="row">OpenAI</th><td>Prefixo automático ou marcação explícita</td><td>Até 95% nos tokens reaproveitados</td></tr>
-          <tr><th scope="row">Google</th><td>Implícito por padrão ou explícito</td><td>90% nos tokens em cache</td></tr>
+          <tr><th scope="row">Google</th><td>Implícito por padrão ou explícito</td><td>90% (Gemini 2.5 e 3) ou 95% (Gemini 4 e posteriores) nos tokens em cache</td></tr>
         </tbody>
       </table>
       </div>
       <h3>O que comparar</h3>
-      <p>Não compare o desconto isolado — os percentuais de 2026 (até 95% na OpenAI e 90% no Google) evoluíram sobre a linha de base de 2024 registrada em <em>AI Engineering</em> (cap. 9, tab. 9-3, <span class="qual">registrado no livro</span>). Compare a conta do seu fluxo: leituras por gravação, validade, armazenamento e a curva de custo (linear por token em API versus custo marginal decrescente na hospedagem própria em alta escala; cap. 4, tab. 4-3, p. 178). O número que importa é o custo por tarefa concluída (16.2c).</p>
+      <p>Não compare o desconto isolado — os percentuais de 2026 (até 95% na OpenAI e 90% ou 95% no Google, conforme o modelo) evoluíram sobre a linha de base de 2024 registrada em <em>AI Engineering</em> (cap. 9, tab. 9-3, <span class="qual">registrado no livro</span>). Compare a conta do seu fluxo: leituras por gravação, validade, armazenamento e a curva de custo (linear por token em API versus custo marginal decrescente na hospedagem própria em alta escala; cap. 4, tab. 4-3, p. 178). O número que importa é o custo por tarefa concluída (16.2c).</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p18-5b">
@@ -22295,7 +22295,7 @@ no canário: 56 de 1000 | mesmo grupo na repetição: True</code></pre>
       <h3>Notas de fonte</h3>
       <div class="fontes">
         <p><strong>Desconto de até 95%:</strong> OpenAI, <em>Prompt caching</em> (<span class="qual">registrado na documentação</span>, consultada em 17/11/2026).</p>
-        <p><strong>Cache implícito com 90%:</strong> Google Cloud, <em>Context caching overview</em> (<span class="qual">registrado na documentação</span>, consultada em 17/11/2026).</p>
+        <p><strong>Cache implícito com 90% ou 95%, conforme o modelo:</strong> Google Cloud, <em>Context caching overview</em> (<span class="qual">registrado na documentação</span>, consultada em 17/11/2026).</p>
         <p><strong>Expiração em até 24 horas:</strong> Google Cloud, <em>Context caching overview</em> (<span class="qual">registrado na documentação</span>, consultada em 17/11/2026).</p>
         <p><strong>Custo do cache explícito:</strong> Google Cloud, <em>Context caching overview</em> (<span class="qual">registrado na documentação</span>, consultada em 17/11/2026).</p>
         <p><strong>API linear vs. hospedagem própria e tab. 9-3:</strong> Chip Huyen, <em>AI Engineering</em>, cap. 4, tab. 4-3, p. 178; cap. 9, tab. 9-3 (<span class="qual">registrado no livro</span>).</p>
