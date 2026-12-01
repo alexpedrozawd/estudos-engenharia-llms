@@ -19,7 +19,7 @@ Autoria: claude - pessoal (Sonnet 5.5 High). Pedido do usuário: auditar o conte
 - Conferência visual das páginas 626, 630 e 637 do PDF (trechos alterados): sem quebra nem corte; o número de páginas não mudou.
 - Blocos `cod-19-3c-py` e `cod-20-6a-py` reexecutados com `python3 -I`: saídas idênticas às declaradas.
 - Números do P08 (linhas, latências, critérios, chamadas MCP) conferidos contra `execucoes/p08-langgraph-agentes-*.json`; 13 testes do P08 e 13 do P06 (nuvem) contados; pacotes de fontes: 29 fontes e 59 trechos (Cap. 19), 38 e 79 (Cap. 20).
-- Não executados: `auditar-guia-navegador.mjs` (sem mudança de layout/JS/CSS), `executar_labs.py` e `executar_smoke.py` (HTML/docs não alteram laboratórios).
+- Validações finais (01/12/2026, depois do commit `1ef765d`, sem alterar arquivos): `executar_labs.py` com `84` testes OK; `executar_smoke.py` com `147` testes OK; `auditar-guia-navegador.mjs` com `0` falhas (reflow em 320 px sem estouros nas `426` seções, `502` questões sem falhas, axe-core 4.11.0 com `0` violações em 1280×800 e 320×640, sem erros de página). O texto do PDF commitado é idêntico ao de um PDF regenerado do HTML atual (`750` páginas).
 
 ## Fechamento da Fase 2
 
