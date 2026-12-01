@@ -24,5 +24,5 @@ Autoria: claude - pessoal (Sonnet 5.5 High). Pedido do usuário: auditar o conte
 ## Achados e pendências
 
 - Detalhes por capítulo em `rascunho-local/revisao-conteudo/achados/cap-06.md` a `cap-11.md` (fora do Git).
-- Lacuna: a "medição local de 23/10/2026" do Cap. 9 (dado próprio, rotulado como ilustração) não pôde ser conferida contra registro.
+- Lacuna encerrada em 01/12/2026 (`agy - ap`): a "medição local de 23/10/2026" do Cap. 9 (dado próprio, rotulado como ilustração) foi conferida contra o relatório original `medicao-fluxo-de-tokens-20261023.md` (fora do repositório; seções 2 e 3); todos os números (`20` sessões, `2.025` respostas, `481 M` de cache lido, `2,33 M` de saída, `≈ 44,5 mil` tokens fixos, `≈ 2,7 mil` tokens/turno e `46%` nas `3` maiores sessões) conferem integralmente, sem alteração no guia.
 - Pendente: Fase 2 das Partes III (Caps. 12–18) e IV (19–20).
