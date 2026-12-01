@@ -22716,7 +22716,7 @@ relatório noturno em lote (50% de desconto): 328500</code></pre>
       <p>As etiquetas de confiança continuam: <span class="qual">registrado na documentação</span> (LangChain, LangGraph, OpenAI Agents SDK, CrewAI, LlamaIndex e Microsoft, consultados em 25/11/2026), <span class="qual">executado e conferido</span> (P08, em 25/11/2026, com <code>langgraph</code> 1.2.24, <code>langgraph-checkpoint-sqlite</code> 3.1.3, <code>langchain-core</code> 1.8.4 e <code>langchain-openai</code> 1.8.5, contra Qwen3.8 27B e Qwen3 4B no Ollama), <span class="qual">ilustrativo, não executado</span> (trechos de LangGraph) e <span class="qual">proposta didática</span> (quadros e casos da Aurora Educação). As APIs desses frameworks mudam rápido: confira a versão antes de copiar código.</p>
 
       <h3>Sobre as fontes</h3>
-      <p>O pacote do capítulo reúne 29 fontes públicas com 59 trechos literais conferidos em 25/11/2026 (<code>FO-01</code>–<code>FO-59</code>). A orientação da Anthropic sobre começar sem framework não pôde ser baixada de novo nesta rodada (o site recusa download automático); a parte 19.1c remete à 8.1c, onde ela já foi conferida.</p>
+      <p>O pacote do capítulo reúne 29 fontes públicas com 59 trechos literais conferidos em 25/11/2026 (<code>FO-01</code>–<code>FO-59</code>). A orientação da Anthropic sobre começar sem framework foi reconferida em 01/12/2026 (o site recusa download automático simples, e a leitura foi feita com cliente de navegador); a parte 19.1c remete à 8.1c, onde ela já foi conferida.</p>
       <nav class="page-nav" aria-label="Navegação do capítulo 19">
         <a href="#questoes-capitulo-18">Questões do capítulo 18</a>
         <span class="page-mid"><span class="page-number" role="img" aria-label="Página 385">385</span><a href="#sumario">Sumário</a></span>
@@ -22850,7 +22850,7 @@ relatório noturno em lote (50% de desconto): 328500</code></pre>
       <div class="analogia"><p><strong>Pense assim.</strong> Uma lavadora industrial só compensa quando a lavanderia tem volume; para uma camisa, o tanque resolve.</p></div>
 
       <h3>O conselho de quem faz o framework</h3>
-      <p>O próprio LangGraph orienta: se você quer primeiro um laço de agente de nível mais alto, use os agentes do LangChain; use o LangGraph quando precisar de controle explícito sobre estado e fluxo de controle (<span class="qual">registrado na documentação</span>). É o mesmo aviso da parte 8.1c, em que a Anthropic e Huyen recomendam começar simples e enxergar cada chamada.</p>
+      <p>O próprio LangGraph orienta: se você quer primeiro um laço de agente de nível mais alto, use o Deep Agents (o harness de agentes da LangChain, construído sobre o LangGraph) ou os agentes do LangChain; use o LangGraph quando precisar de controle explícito sobre estado e fluxo de controle (<span class="qual">registrado na documentação</span>). É o mesmo aviso da parte 8.1c, em que a Anthropic e Huyen recomendam começar simples e enxergar cada chamada.</p>
       <h3>Critérios de adoção</h3>
       <p>Uma regra útil (<span class="qual">proposta didática</span>): adote um framework de grafo quando o sistema precisar de pelo menos dois destes recursos — pausa e retomada duráveis, aprovação humana no meio do laço, estado por conversa que sobreviva ao processo, vários agentes com papéis separados e inspeção de cada passo. Fique com o laço próprio quando ele é curto, roda numa única chamada e ninguém precisa pausá-lo.</p>
       <h3>O custo medido no P08</h3>
@@ -23129,7 +23129,7 @@ msg.usage_metadata    # tokens de entrada, de saída e lidos do cache</code></pr
       <h3>Lendo o diagrama</h3>
       <p>São sete nós e três arestas condicionais (<span class="qual">executado e conferido</span> em 25/11/2026). Depois de <code>verificar_entrada</code>: bloqueado vai ao fim com recusa, sem chamar o modelo. Depois de <code>agente</code>: sem chamadas vai para <code>consolidar</code>; com alguma chamada sensível vai para <code>aprovar</code>; só com leitura vai para <code>ferramentas</code>. Depois de <code>ferramentas</code>: com 4 chamadas ao modelo vai para <code>consolidar</code>; antes disso, volta ao <code>agente</code>.</p>
       <h3>Arestas são funções testáveis</h3>
-      <p>Cada aresta condicional é uma função pura que lê o estado e devolve o nome do próximo nó. A função <code>decidir_apos_agente</code> do P08 tem quatro linhas e é testada sem modelo e sem servidor (19.6b). Também é um dos marcadores do modo exercício do projeto.</p>
+      <p>Cada aresta condicional é uma função pura que lê o estado e devolve o nome do próximo nó. A função <code>decidir_apos_agente</code> do P08 tem seis linhas e é testada sem modelo e sem servidor (19.6b). Também é um dos marcadores do modo exercício do projeto.</p>
 
       <h3>Pergunta</h3>
       <fieldset class="questao" aria-describedby="enunciado-p19-3a">
